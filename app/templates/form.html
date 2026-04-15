@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% if item and item.id %}
+    {% set page_title = 'Редактирование требования' %}
+{% else %}
+    {% set page_title = 'Добавление требования' %}
+{% endif %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<section class="card narrow">
+    <h2>{{ page_title }}</h2>
+
+    {% if error %}
+        <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{% if item and item.id %}/requirements/{{ item.id }}/edit{% else %}/requirements/new{% endif %}" class="form-grid">
+        <label>
+            Название требования
+            <input type="text" name="title" required value="{{ item.title if item else '' }}">
+        </label>
+
+        <label>
+            Категория
+            <select name="category" required>
+                {% for value in categories %}
+                    <option value="{{ value }}" {% if item and item.category == value %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            Приоритет
+            <select name="priority" required>
+                {% for value in priorities %}
+                    <option value="{{ value }}" {% if item and item.priority == value %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            Статус
+            <select name="status" required>
+                {% for value in statuses %}
+                    <option value="{{ value }}" {% if item and item.status == value %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            Автор
+            <input type="text" name="author" required value="{{ item.author if item else '' }}">
+        </label>
+
+        <label>
+            Плановый релиз
+            <input type="text" name="planned_release" value="{{ item.planned_release if item else '' }}" placeholder="Например: Версия 1.2">
+        </label>
+
+        <label class="full-width">
+            Описание требования
+            <textarea name="description" rows="6" required>{{ item.description if item else '' }}</textarea>
+        </label>
+
+        <div class="full-width actions-row">
+            <button type="submit">Сохранить</button>
+            <a class="button secondary" href="/requirements">Назад</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

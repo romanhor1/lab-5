@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ЛР5{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Лабораторная работа №5</h1>
+            <p>Требования к программному продукту</p>
+            <nav class="nav">
+                <a href="/requirements">Список требований</a>
+                <a href="/requirements/new">Добавить требование</a>
+                <a href="/docs">Swagger /docs</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Карточка требования{% endblock %}
+{% block content %}
+<section class="card narrow">
+    <h2>Карточка требования #{{ item.id }}</h2>
+
+    <div class="detail-grid">
+        <div><strong>Название:</strong> {{ item.title }}</div>
+        <div><strong>Категория:</strong> {{ item.category }}</div>
+        <div><strong>Приоритет:</strong> {{ item.priority }}</div>
+        <div><strong>Статус:</strong> {{ item.status }}</div>
+        <div><strong>Автор:</strong> {{ item.author }}</div>
+        <div><strong>Плановый релиз:</strong> {{ item.planned_release or '-' }}</div>
+        <div><strong>Создано:</strong> {{ item.created_at }}</div>
+        <div><strong>Обновлено:</strong> {{ item.updated_at }}</div>
+        <div class="full-width"><strong>Описание:</strong><br>{{ item.description }}</div>
+    </div>
+
+    <form class="inline-form" method="post" action="/requirements/{{ item.id }}/status">
+        <label>
+            Изменить статус
+            <select name="new_status">
+                <option {% if item.status == 'Новое' %}selected{% endif %}>Новое</option>
+                <option {% if item.status == 'В работе' %}selected{% endif %}>В работе</option>
+                <option {% if item.status == 'Согласовано' %}selected{% endif %}>Согласовано</option>
+                <option {% if item.status == 'Выполнено' %}selected{% endif %}>Выполнено</option>
+                <option {% if item.status == 'Отклонено' %}selected{% endif %}>Отклонено</option>
+            </select>
+        </label>
+        <button type="submit">Обновить статус</button>
+    </form>
+
+    <div class="actions-row wrap">
+        <a class="button" href="/requirements/{{ item.id }}/edit">Редактировать</a>
+        <a class="button secondary" href="/requirements">К списку</a>
+        <form method="post" action="/requirements/{{ item.id }}/delete" onsubmit="return confirm('Удалить требование?');">
+            <button type="submit" class="danger">Удалить</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
